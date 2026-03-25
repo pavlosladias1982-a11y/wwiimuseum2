@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>VR Πολεμικό Μουσείο Β' Παγκοσμίου Πολέμου</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; font-family: system-ui, sans-serif; }
+    .hud {
+      position: fixed; inset: 0 auto auto 0; z-index: 10; padding: 10px 12px; color: #fff;
+      background: rgba(0,0,0,.48); margin: 10px; border-radius: 12px; max-width: 460px;
+      line-height: 1.35; font-size: 14px; backdrop-filter: blur(6px);
+    }
+    .enter-vr-note { font-weight: 700; color: #9dd3ff; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div><strong>Πολεμικό Ψηφιακό Μουσείο — WW2 Collection</strong></div>
+    <div class="enter-vr-note">Πάτησε ENTER VR για χρήση με VR μάσκα/Cardboard.</div>
+    <div>Κοίτα ένα έκθεμα για 5 δευτερόλεπτα για μεταφορά κοντά του.</div>
+    <div>Κοίτα έναν μπλε κύκλο στο δάπεδο για 2 δευτερόλεπτα για teleport.</div>
+  </div>
+
+  <a-scene
+    renderer="colorManagement: true; physicallyCorrectLights: true; antialias: true"
+    background="color: #e9e3d7"
+    vr-mode-ui="enabled: true"
+    device-orientation-permission-ui="enabled: true"
+    loading-screen="dotsColor: #4a89ff; backgroundColor: #e9e3d7">
+
+    <a-assets timeout="300000">
+      <a-asset-item id="model1" src="assets/ww2_m2_paratrooper_helmet_101st_airborne.glb"></a-asset-item>
+      <a-asset-item id="model2" src="assets/the_degtyaryov_machine_gun_dp-27dp-28.glb"></a-asset-item>
+      <a-asset-item id="model3" src="assets/m2_browning.glb"></a-asset-item>
+      <a-asset-item id="model4" src="assets/wwii_handheld_radio_scr-536_radio_transceiver.glb"></a-asset-item>
+      <a-asset-item id="model5" src="assets/nazi_hat.glb"></a-asset-item>
+      <a-asset-item id="model6b" src="assets/an-m64a1_aerial_bomb__general_purpose.glb"></a-asset-item>
+      <a-asset-item id="model7" src="assets/ussr_soldier_cap..glb"></a-asset-item>
+      <a-asset-item id="model8" src="assets/ww2_german_panzerfaust.glb"></a-asset-item>
+      <a-asset-item id="model9" src="assets/tellermine_t.mi.42_anti-tank_mine.glb"></a-asset-item>
+      <a-asset-item id="model10" src="assets/wwii__m24_grenade.glb"></a-asset-item>
+      <a-asset-item id="model11" src="assets/ww2_german_mp40.glb"></a-asset-item>
+      <a-asset-item id="model12b" src="assets/world_war_2_medical_box.glb"></a-asset-item>
+      <a-asset-item id="model14" src="assets/springfield_sniper_rifle_-British.glb"></a-asset-item>
+      <a-asset-item id="model15" src="assets/russian_antitank_rifle_ptrd-1941_14.5_mm_wwii.glb"></a-asset-item>
+      <a-asset-item id="model16b" src="assets/dwight_eisenhower_statue.glb"></a-asset-item>
+      <img id="floorTex" src="assets/parke.jpg">
+      <img id="wallTex" src="assets/wallaper.jpg">
+      <img id="poster1" src="assets/270370524_288812676549085_1759886219653943811_n-rotated.jpg">
+      <img id="poster2" src="assets/H22318-L323691715.jpg">
+      <img id="poster3" src="assets/pierce logo.png">
+      <img id="poster4" src="assets/945611_1d0c5b49a7f241a2998dbea7ebb4f5f6~mv2.avif">
+      <img id="poster5" src="assets/DE_Band_mit_RK_(1)_b.jpg">
+      <img id="poster6" src="assets/OB-QK467_jewelr_H_20111103205229.jpg">
+      <img id="poster7" src="assets/size0-full.jpg">
+      <img id="poster8" src="assets/81HO2lBSNLL._AC_UF894,1000_QL80_.jpg">
+      <img id="poster9" src="assets/max1200.jpg">
+      <img id="poster10" src="assets/552.jpg">
+      <img id="poster11" src="assets/c1b240585f6bccf14f0862a323463544.jpg">
+      <img id="poster12" src="assets/G-group sacred squadron.jpg">
+      <img id="poster13" src="assets/ah52505_(6).jpg">
+      <img id="poster14" src="assets/φδφ.jpg">
+      <img id="poster15" src="assets/poster_10.jpg">
+      <img id="poster16" src="assets/grds.jpg">
+      <img id="poster17" src="assets/liberation-athens2.jpg">
+      <img id="poster18" src="assets/1944_british-landings-in-greece.jpg">
+      <img id="poster19" src="assets/5b6564751900002a00c6b92c.jpg">
+      <img id="poster20" src="assets/sdsd.jpg">
+    </a-assets>
+
+    <a-entity light="type: ambient; intensity: 1.0; color: #ffffff"></a-entity>
+    <a-entity light="type: directional; intensity: 0.70; color: #fff4dc" position="8 10 6"></a-entity>
+    <a-entity light="type: directional; intensity: 0.35; color: #dde7ff" position="-7 8 -6"></a-entity>
+    <a-entity light="type: point; intensity: 0.12; distance: 70; color: #fff6e2" position="0 5 4"></a-entity>
+
+    <a-entity id="cameraRig" position="0 1.6 24">
+      <a-camera look-controls wasd-controls-enabled="false">
+        <a-cursor id="cursor" fuse="false" raycaster="objects: .clickable"
+          geometry="primitive: ring; radiusInner: 0.008; radiusOuter: 0.014"
+          material="color: #ffffff; shader: flat; opacity: 0.9" position="0 0 -1"></a-cursor>
+      </a-camera>
+    </a-entity>
+
+    <a-plane position="0 0 3" rotation="-90 0 0" width="54" height="48"
+      material="src: #floorTex; repeat: 12 10; roughness: 1; metalness: 0"></a-plane>
+
+    <a-box position="0 3 -21" width="54" height="6" depth="0.2" material="src: #wallTex; repeat: 12 2; roughness: 1; metalness: 0"></a-box>
+    <a-box position="0 3 27" width="54" height="6" depth="0.2" material="src: #wallTex; repeat: 12 2; roughness: 1; metalness: 0"></a-box>
+    <a-box position="-27 3 3" width="0.2" height="6" depth="48" material="src: #wallTex; repeat: 10 2; roughness: 1; metalness: 0"></a-box>
+    <a-box position="27 3 3" width="0.2" height="6" depth="48" material="src: #wallTex; repeat: 10 2; roughness: 1; metalness: 0"></a-box>
+    <a-plane position="0 6 3" rotation="90 0 0" width="54" height="48" material="color: #f5f5f5"></a-plane>
+
+    <a-entity id="corridorHotspots"></a-entity>
+    <a-entity id="museum"></a-entity>
+    <a-entity id="wallArt"></a-entity>
+  </a-scene>
+
+<script>
+AFRAME.registerComponent('gaze-teleport-delayed', {
+  schema: { x:{default:0}, y:{default:1.6}, z:{default:0}, timeout:{default:2000} },
+  init() {
+    this.timer = null;
+    const start = () => {
+      this.clearTimer();
+      this.timer = setTimeout(() => {
+        const rig = document.querySelector('#cameraRig');
+        if (!rig) return;
+        rig.setAttribute('animation__teleport', {
+          property: 'position',
+          to: `${this.data.x} ${this.data.y} ${this.data.z}`,
+          dur: 650,
+          easing: 'easeInOutQuad'
+        });
+      }, this.data.timeout);
+    };
+    const stop = () => this.clearTimer();
+    this.el.addEventListener('mouseenter', start);
+    this.el.addEventListener('mouseleave', stop);
+  },
+  clearTimer() { if (this.timer) { clearTimeout(this.timer); this.timer = null; } },
+  remove() { this.clearTimer(); }
+});
+
+AFRAME.registerComponent('fit-model-local', {
+  schema: {
+    maxHeight:{default:1.8}, maxWidth:{default:1.5}, maxDepth:{default:1.5},
+    lift:{default:0.02}, scaleBoost:{default:1},
+    rx:{default:0}, ry:{default:0}, rz:{default:0},
+    offsetX:{default:0}, offsetY:{default:0}, offsetZ:{default:0}
+  },
+  init() {
+    this.el.addEventListener('model-loaded', () => {
+      const applyFit = () => {
+        const root = this.el.getObject3D('mesh');
+        if (!root) return;
+        root.position.set(0,0,0);
+        root.scale.set(1,1,1);
+        root.rotation.set(
+          THREE.MathUtils.degToRad(this.data.rx),
+          THREE.MathUtils.degToRad(this.data.ry),
+          THREE.MathUtils.degToRad(this.data.rz)
+        );
+        root.updateMatrixWorld(true);
+
+        const box = new THREE.Box3();
+        const tmp = new THREE.Box3();
+        const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+        let hasMesh = false;
+
+        root.traverse((node) => {
+          if (!node.isMesh || !node.geometry) return;
+          if (!node.geometry.boundingBox) node.geometry.computeBoundingBox();
+          tmp.copy(node.geometry.boundingBox);
+          const rel = new THREE.Matrix4().multiplyMatrices(inv, node.matrixWorld);
+          tmp.applyMatrix4(rel);
+          if (!hasMesh) { box.copy(tmp); hasMesh = true; } else { box.union(tmp); }
+        });
+
+        if (!hasMesh || box.isEmpty()) return;
+
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        const scale = Math.min(
+          this.data.maxHeight / Math.max(size.y, 0.001),
+          this.data.maxWidth  / Math.max(size.x, 0.001),
+          this.data.maxDepth  / Math.max(size.z, 0.001)
+        ) * this.data.scaleBoost;
+
+        root.scale.setScalar(scale);
+        root.position.set(
+          (-center.x * scale) + this.data.offsetX,
+          ((-box.min.y * scale) + this.data.lift) + this.data.offsetY,
+          (-center.z * scale) + this.data.offsetZ
+        );
+        root.updateMatrixWorld(true);
+      };
+      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(applyFit)));
+    });
+  }
+});
+
+function labelMetrics(text, pedestalType) {
+  const len = text.length;
+  if (pedestalType === 'long') {
+    return { width: len > 34 ? 2.10 : 2.25, wrap: len > 34 ? 18 : 22 };
+  }
+  return { width: len > 28 ? 1.38 : 1.48, wrap: len > 28 ? 12 : 14 };
+}
+
+function addTextSide(parent, text, pos, rot, pedestalType) {
+  const metrics = labelMetrics(text, pedestalType);
+  const t = document.createElement('a-text');
+  t.setAttribute('value', text);
+  t.setAttribute('align', 'center');
+  t.setAttribute('anchor', 'center');
+  t.setAttribute('baseline', 'center');
+  t.setAttribute('color', '#15100a');
+  t.setAttribute('width', metrics.width);
+  t.setAttribute('wrap-count', metrics.wrap);
+  t.setAttribute('line-height', '46');
+  t.setAttribute('side', 'double');
+  t.setAttribute('position', pos);
+  t.setAttribute('rotation', rot);
+  parent.appendChild(t);
+}
+
+function addTextAllSides(parent, text, pedestalType) {
+  const z = pedestalType === 'long' ? 1.18 : 1.03;
+  const x = pedestalType === 'long' ? 1.33 : 1.08;
+  const y = 0.68;
+  addTextSide(parent, text, `0 ${y} ${z}`, '0 0 0', pedestalType);
+  addTextSide(parent, text, `0 ${y} -${z}`, '0 180 0', pedestalType);
+  addTextSide(parent, text, `${x} ${y} 0`, '0 -90 0', pedestalType);
+  addTextSide(parent, text, `-${x} ${y} 0`, '0 90 0', pedestalType);
+}
+
+function addHotspot(parent, pos, teleportTo, radius = 0.34) {
+  const spot = document.createElement('a-cylinder');
+  spot.setAttribute('class', 'clickable');
+  spot.setAttribute('height', '0.05');
+  spot.setAttribute('radius', String(radius));
+  spot.setAttribute('position', `${pos.x} 0.03 ${pos.z}`);
+  spot.setAttribute('material', 'color: #2e78ff; opacity: 0.68; emissive: #2e78ff; emissiveIntensity: 0.28');
+  spot.setAttribute('gaze-teleport-delayed', `x:${teleportTo.x}; y:1.6; z:${teleportTo.z}; timeout:2000`);
+  parent.appendChild(spot);
+
+  const ring = document.createElement('a-ring');
+  ring.setAttribute('rotation', '-90 0 0');
+  ring.setAttribute('position', `${pos.x} 0.056 ${pos.z}`);
+  ring.setAttribute('radius-inner', String(radius * 0.63));
+  ring.setAttribute('radius-outer', String(radius * 0.86));
+  ring.setAttribute('material', 'color: #ffffff; opacity: 0.95; side: double');
+  parent.appendChild(ring);
+}
+
+function addExhibitFocus(parent, focusPos) {
+  const hit = document.createElement('a-cylinder');
+  hit.setAttribute('class', 'clickable');
+  hit.setAttribute('visible', 'false');
+  hit.setAttribute('position', '0 1.9 0');
+  hit.setAttribute('height', '3.9');
+  hit.setAttribute('radius', '1.18');
+  hit.setAttribute('gaze-teleport-delayed', `x:${focusPos.x}; y:1.6; z:${focusPos.z}; timeout:5000`);
+  parent.appendChild(hit);
+}
+
+const pedestalLayout = {"1": [-18, -12], "2": [-6, -12], "3": [6, -12], "4": [18, -12], "5": [-18, -2], "6": [-6, -2], "7": [6, -2], "8": [18, -2], "9": [-18, 8], "10": [-6, 8], "11": [6, 8], "12": [18, 8], "13": [-18, 18], "14": [-6, 18], "15": [6, 18], "16": [18, 18]};
+const exhibits = [{"name": "WW2 M2 Paratrooper Helmet (101st Airborne)", "file": "ww2_m2_paratrooper_helmet_101st_airborne.glb", "asset": "#model1", "pedestal": 1, "maxH": 1.0, "maxW": 1.2, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "small", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0}, {"name": "The Degtyaryov Machine Gun DP-27 / DP-28", "file": "the_degtyaryov_machine_gun_dp-27dp-28.glb", "asset": "#model2", "pedestal": 2, "maxH": 0.95, "maxW": 2.5, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "long", "rx": 0, "ry": 90, "rz": 0, "offsetY": 0}, {"name": "M2 Browning", "file": "m2_browning.glb", "asset": "#model3", "pedestal": 3, "maxH": 3.2, "maxW": 1.15, "maxD": 1.15, "scaleBoost": 1.5, "pedestalType": "long", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0.02}, {"name": "WWII Handheld Radio SCR-536", "file": "wwii_handheld_radio_scr-536_radio_transceiver.glb", "asset": "#model4", "pedestal": 4, "maxH": 1.2, "maxW": 1.2, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "small", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0}, {"name": "Nazi Hat", "file": "nazi_hat.glb", "asset": "#model5", "pedestal": 5, "maxH": 1.0, "maxW": 1.2, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "small", "rx": 0, "ry": 180, "rz": 0, "offsetY": 0}, {"name": "AN-M64A1 Aerial Bomb (General Purpose)", "file": "an-m64a1_aerial_bomb__general_purpose.glb", "asset": "#model6b", "pedestal": 6, "maxH": 1.15, "maxW": 1.15, "maxD": 1.15, "scaleBoost": 2.0, "pedestalType": "small", "rx": 0, "ry": 0, "rz": 90, "offsetY": 0}, {"name": "USSR Soldier Cap", "file": "ussr_soldier_cap..glb", "asset": "#model7", "pedestal": 7, "maxH": 1.0, "maxW": 1.2, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "small", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0}, {"name": "WW2 German Panzerfaust", "file": "ww2_german_panzerfaust.glb", "asset": "#model8", "pedestal": 8, "maxH": 0.95, "maxW": 2.5, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "long", "rx": 0, "ry": 90, "rz": 0, "offsetY": 0}, {"name": "Tellermine T.Mi.42 Anti-Tank Mine", "file": "tellermine_t.mi.42_anti-tank_mine.glb", "asset": "#model9", "pedestal": 9, "maxH": 0.65, "maxW": 1.2, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "small", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0}, {"name": "WWII M24 Grenade", "file": "wwii__m24_grenade.glb", "asset": "#model10", "pedestal": 10, "maxH": 0.65, "maxW": 1.2, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "small", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0}, {"name": "WW2 German MP40", "file": "ww2_german_mp40.glb", "asset": "#model11", "pedestal": 11, "maxH": 3.05, "maxW": 1.05, "maxD": 1.05, "scaleBoost": 1.5, "pedestalType": "long", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0.02}, {"name": "World War 2 Medical Box", "file": "world_war_2_medical_box.glb", "asset": "#model12b", "pedestal": 12, "maxH": 1.0, "maxW": 1.15, "maxD": 1.15, "scaleBoost": 2.0, "pedestalType": "small", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0}, {"name": "Springfield Sniper Rifle - British", "file": "springfield_sniper_rifle_-British.glb", "asset": "#model14", "pedestal": 14, "maxH": 3.35, "maxW": 0.95, "maxD": 1.10, "scaleBoost": 1.5, "pedestalType": "long", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0.02}, {"name": "Russian Anti-Tank Rifle PTRD-1941 (14.5 mm)", "file": "russian_antitank_rifle_ptrd-1941_14.5_mm_wwii.glb", "asset": "#model15", "pedestal": 15, "maxH": 0.95, "maxW": 2.5, "maxD": 1.2, "scaleBoost": 2.0, "pedestalType": "long", "rx": 0, "ry": 90, "rz": 0, "offsetY": 0}, {"name": "Dwight Eisenhower Statue", "file": "dwight_eisenhower_statue.glb", "asset": "#model16b", "pedestal": 16, "maxH": 9.0, "maxW": 6.4, "maxD": 6.4, "scaleBoost": 1.0, "pedestalType": "statue", "rx": 0, "ry": 0, "rz": 0, "offsetY": 0.02}];
+
+function pedestalDims(type) {
+  if (type === 'statue') return { w: 5.40, d: 5.40, tw: 5.68, td: 5.68, h: 2.10 };
+  if (type === 'long') return { w: 2.80, d: 1.90, tw: 2.98, td: 2.08, h: 1.2 };
+  if (type === 'small') return { w: 1.70, d: 1.70, tw: 1.86, td: 1.86, h: 1.2 };
+  return { w: 2.0, d: 2.0, tw: 2.16, td: 2.16, h: 1.2 };
+}
+
+const museum = document.querySelector('#museum');
+const hotspotLayer = document.querySelector('#corridorHotspots');
+const wallArt = document.querySelector('#wallArt');
+
+function addPoster(parent, srcId, pos, rot, w, h) {
+  const p = pos.split(' ').map(Number);
+  const r = rot.split(' ').map(Number);
+  const ry = (r[1] || 0) * Math.PI / 180;
+  const frameDepth = 0.04;
+  const frameOffset = 0.085;
+  const imageOffset = 0.11;
+  const oxFrame = Math.sin(ry) * frameOffset;
+  const ozFrame = Math.cos(ry) * frameOffset;
+  const oxImg = Math.sin(ry) * imageOffset;
+  const ozImg = Math.cos(ry) * imageOffset;
+  const inwardX = Math.sin(ry);
+  const inwardZ = Math.cos(ry);
+
+  const frame = document.createElement('a-box');
+  frame.setAttribute('position', `${p[0] + oxFrame} ${p[1]} ${p[2] + ozFrame}`);
+  frame.setAttribute('rotation', rot);
+  frame.setAttribute('width', (w + 0.20).toString());
+  frame.setAttribute('height', (h + 0.20).toString());
+  frame.setAttribute('depth', String(frameDepth));
+  frame.setAttribute('material', 'color: #4b3421; roughness: 0.9');
+  parent.appendChild(frame);
+
+  const matte = document.createElement('a-plane');
+  matte.setAttribute('position', `${p[0] + oxImg} ${p[1]} ${p[2] + ozImg}`);
+  matte.setAttribute('rotation', rot);
+  matte.setAttribute('width', w.toString());
+  matte.setAttribute('height', h.toString());
+  matte.setAttribute('material', 'color: #ffffff; shader: flat; side: double');
+  parent.appendChild(matte);
+
+  const art = document.createElement('a-image');
+  art.setAttribute('src', srcId);
+  art.setAttribute('position', `${p[0] + oxImg * 1.015} ${p[1]} ${p[2] + ozImg * 1.015}`);
+  art.setAttribute('rotation', rot);
+  art.setAttribute('width', w.toString());
+  art.setAttribute('height', h.toString());
+  art.setAttribute('material', 'shader: flat; side: double; transparent: true; alphaTest: 0.01');
+  parent.appendChild(art);
+
+  addHotspot(hotspotLayer, {x: p[0] + inwardX * 2.2, z: p[2] + inwardZ * 2.2}, {x: p[0] + inwardX * 2.2, z: p[2] + inwardZ * 2.2}, 0.30);
+}
+
+exhibits.forEach((item) => {
+  const [x, z] = pedestalLayout[item.pedestal];
+  const group = document.createElement('a-entity');
+  group.setAttribute('position', `${x} 0 ${z}`);
+
+  const dims = pedestalDims(item.pedestalType);
+
+  const pedestal = document.createElement('a-box');
+  pedestal.setAttribute('position', `0 ${dims.h / 2} 0`);
+  pedestal.setAttribute('width', String(dims.w));
+  pedestal.setAttribute('height', String(dims.h));
+  pedestal.setAttribute('depth', String(dims.d));
+  pedestal.setAttribute('material', 'color: #eee7dc; roughness: 1; metalness: 0.03');
+  group.appendChild(pedestal);
+
+  const trim = document.createElement('a-box');
+  trim.setAttribute('position', `0 ${dims.h + 0.015} 0`);
+  trim.setAttribute('width', String(dims.tw));
+  trim.setAttribute('height', '0.06');
+  trim.setAttribute('depth', String(dims.td));
+  trim.setAttribute('material', 'color: #8b6f4a; roughness: 0.95');
+  group.appendChild(trim);
+
+  addTextAllSides(group, item.name, item.pedestalType);
+
+  const modelWrap = document.createElement('a-entity');
+  modelWrap.setAttribute('position', `0 ${dims.h + 0.045} 0`);
+  modelWrap.setAttribute('rotation', `0 ${Math.round(THREE.MathUtils.radToDeg(Math.atan2(x, z)))} 0`);
+  group.appendChild(modelWrap);
+
+  const model = document.createElement('a-entity');
+  model.setAttribute('gltf-model', item.asset);
+  model.setAttribute('fit-model-local',
+    `maxHeight:${item.maxH}; maxWidth:${item.maxW}; maxDepth:${item.maxD}; scaleBoost:${item.scaleBoost || 1}; ` +
+    `lift:0.018; rx:${item.rx || 0}; ry:${item.ry || 0}; rz:${item.rz || 0}; ` +
+    `offsetX:${item.offsetX || 0}; offsetY:${item.offsetY || 0}; offsetZ:${item.offsetZ || 0}`
+  );
+  modelWrap.appendChild(model);
+
+  const dir = new THREE.Vector3(-x, 0, -z).normalize();
+  const focus = new THREE.Vector3(x, 0, z).add(dir.clone().multiplyScalar(3.0));
+  addExhibitFocus(modelWrap, { x: focus.x, z: focus.z });
+
+  const sideDist = item.pedestalType === 'long' ? 2.45 : 2.10;
+  const left = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(sideDist);
+  const right = left.clone().multiplyScalar(-1);
+  const front = new THREE.Vector3(x,0,z).add(dir.clone().multiplyScalar(2.35));
+  const back = new THREE.Vector3(x,0,z).add(dir.clone().multiplyScalar(-2.35));
+
+  [front, back, new THREE.Vector3(x,0,z).add(left), new THREE.Vector3(x,0,z).add(right)].forEach((p) => {
+    addHotspot(hotspotLayer, {x:p.x, z:p.z}, {x:p.x, z:p.z}, item.pedestalType === 'long' ? 0.38 : 0.34);
+  });
+
+  museum.appendChild(group);
+});
+
+[
+  {x:0,z:24}, {x:0,z:14}, {x:0,z:4}, {x:0,z:-8},
+  {x:-24,z:4}, {x:24,z:4}, {x:-24,z:18}, {x:24,z:18}
+].forEach((p) => addHotspot(hotspotLayer, p, p, 0.40));
+
+[
+  ["#poster1", "-20 3.1 -20.84", "0 0 0", 2.8, 1.9],
+  ["#poster2", "-10 3.1 -20.84", "0 0 0", 2.4, 1.8],
+  ["#poster3", "0 3.1 -20.84", "0 0 0", 1.8, 2.8],
+  ["#poster11", "10 3.1 -20.84", "0 0 0", 2.4, 1.8],
+  ["#poster15", "20 3.1 -20.84", "0 0 0", 2.5, 1.9],
+  ["#poster16", "-20 5.15 -20.84", "0 0 0", 2.0, 1.45],
+  ["#poster17", "-10 5.15 -20.84", "0 0 0", 2.1, 1.45],
+  ["#poster18", "0 5.15 -20.84", "0 0 0", 2.2, 1.45],
+  ["#poster19", "10 5.15 -20.84", "0 0 0", 1.45, 2.05],
+  ["#poster20", "20 5.15 -20.84", "0 0 0", 2.1, 1.35],
+  ["#poster4", "-20 3.1 26.84", "0 180 0", 1.9, 2.5],
+  ["#poster5", "-10 3.1 26.84", "0 180 0", 1.8, 2.4],
+  ["#poster6", "0 3.1 26.84", "0 180 0", 2.5, 1.8],
+  ["#poster12", "10 3.1 26.84", "0 180 0", 2.4, 1.9],
+  ["#poster13", "20 3.1 26.84", "0 180 0", 2.6, 1.8],
+  ["#poster7", "-26.84 3.1 -16", "0 90 0", 1.9, 2.7],
+  ["#poster8", "-26.84 3.1 0", "0 90 0", 1.9, 2.7],
+  ["#poster14", "-26.84 3.1 16", "0 90 0", 2.4, 1.8],
+  ["#poster9", "26.84 3.1 -12", "0 -90 0", 1.9, 2.7],
+  ["#poster10", "26.84 3.1 12", "0 -90 0", 1.8, 2.4]
+].forEach(([srcId, pos, rot, w, h]) => addPoster(wallArt, srcId, pos, rot, w, h));
+</script>
+</body>
+</html>
